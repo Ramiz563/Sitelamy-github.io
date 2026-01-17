@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+
+:root{
+  --bg1:#ffecd2;
+  --bg2:#fcb69f;
+  --accent:#ff6b81;
+  --card:#fffdfb;
+}
+*{box-sizing:border-box}
+body,html{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+body{background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;align-items:center;justify-content:center;padding:30px}
+.stage{max-width:900px;width:100%;position:relative}
+.logo{font-family:'Playfair Display',serif;text-align:center;font-size:28px;color:#6a2230;margin-bottom:18px}
+.card-wrap{display:flex;justify-content:center}
+.card{width:100%;max-width:760px;background:transparent;border-radius:18px;position:relative;overflow:visible}
+.card-front{background:var(--card);padding:48px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.12);text-align:center}
+.card-front h1{font-family:'Playfair Display',serif;margin:0 0 8px;color:#6a2230;font-size:34px}
+.card-front p{margin:0 0 18px;color:#6a2230;opacity:0.85}
+.btn{background:linear-gradient(90deg,var(--accent),#ff9ab0);border:0;color:white;padding:12px 22px;border-radius:999px;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(255,107,129,0.18);transition:transform .18s}
+.btn:active{transform:translateY(2px)}
+
+.card-inside{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:28px;background:radial-gradient(circle at center, rgba(0,0,0,0.35), rgba(0,0,0,0.6));visibility:hidden;opacity:0;transition:opacity .28s, visibility .28s}
+.card-inside.show{visibility:visible;opacity:1}
+.card-inside .message{background:linear-gradient(180deg,#fff7f9,#fff1f2);padding:28px;border-radius:14px;max-width:860px;max-height:80vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,0.45);color:#4a1f29}
+.message p{line-height:1.55;margin:12px 0;font-size:16px}
+.signature{text-align:right;margin-top:12px;font-weight:700;color:#6a2230}
+.close{position:absolute;right:28px;top:28px;background:transparent;border:0;color:white;font-size:22px;cursor:pointer}
+
+.hint{text-align:center;margin-top:12px;color:#6a2230;opacity:0.9}
+
+.hearts{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none}
+.hearts::before{content:"";position:absolute;left:-10%;top:10%;width:120%;height:120%;background-image:radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06), transparent 6%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.04), transparent 6%);mix-blend-mode:overlay}
+
+/* small responsive */
+@media (max-width:640px){.card-front{padding:28px}.card-front h1{font-size:26px}.message p{font-size:15px}}
+
+/* decorative floating hearts */
+.hearts i{position:absolute;width:18px;height:18px;background:var(--accent);transform:rotate(45deg);border-radius:4px;opacity:0.95}
+.hearts i::before,.hearts i::after{content:"";position:absolute;background:var(--accent);border-radius:50%}
+.hearts i::before{width:18px;height:18px;top:-9px;left:0}
+.hearts i::after{width:18px;height:18px;left:9px;top:0}
+
+@keyframes floatUp{0%{transform:translateY(0) scale(1) rotate(0);opacity:1}100%{transform:translateY(-420px) scale(.7) rotate(20deg);opacity:0}}
+.heart1{left:10%;bottom:5%;animation:floatUp 8s linear infinite}
+.heart2{left:40%;bottom:0%;animation:floatUp 7s linear .8s infinite}
+.heart3{left:70%;bottom:3%;animation:floatUp 9s linear .4s infinite}
+.heart4{left:85%;bottom:6%;animation:floatUp 6s linear .2s infinite}

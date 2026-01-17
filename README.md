@@ -1,1 +1,14 @@
-# Sitelamy-github.io
+# Романтический сайт — открытка
+
+Файлы: `index.html`, `styles.css`, `script.js`.
+
+Как открыть:
+
+Windows (PowerShell):
+```
+Start-Process .\index.html
+```
+
+Или дважды кликните по файлу `index.html` в Проводнике.
+
+Если хотите — могу изменить цвета, шрифты, добавить музыку или анимации.
